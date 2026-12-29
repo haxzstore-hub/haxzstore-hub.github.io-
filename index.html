@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAXS STORE — Pilih Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        body {
+            background-color: #0A1F12;
+            color: #FFFFFF;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            color: #4ADE80;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        header p {
+            color: #86EFAC;
+            font-size: 14px;
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(74, 222, 128, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #86EFAC;
+            margin-top: 10px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ADE80;
+            border-radius: 50%;
+            animation: kedip 2s infinite;
+        }
+        @keyframes kedip {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .game-card {
+            background-color: #112F1E;
+            border: 2px solid #1F5C38;
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .game-card:hover {
+            border-color: #4ADE80;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(74, 222, 128, 0.1);
+        }
+        .game-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+        .game-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        .game-card p {
+            color: #90EE90;
+            font-size: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏪 HAXS STORE</h1>
+        <p>GAME ACCOUNT MARKETPLACE</p>
+        <div class="status">
+            <div class="status-dot"></div>
+            BUKA 24 JAM
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <!-- KOTAK FREE FIRE -->
+            <div class="game-card" onclick="location.href='daftar-akun.html?game=ff'">
+                <div class="game-icon">🔥</div>
+                <h3>FREE FIRE</h3>
+                <p id="ff-jumlah">2 Akun Tersedia</p>
+            </div>
+
+            <!-- KOTAK MOBILE LEGENDS -->
+            <div class="game-card" onclick="location.href='daftar-akun.html?game=ml'">
+                <div class="game-icon">💎</div>
+                <h3>MOBILE LEGENDS</h3>
+                <p id="ml-jumlah">2 Akun Tersedia</p>
+            </div>
+
+            <!-- KOTAK ROBLOX -->
+            <div class="game-card" onclick="location.href='daftar-akun.html?game=roblox'">
+                <div class="game-icon">🎮</div>
+                <h3>ROBLOX</h3>
+                <p id="rbx-jumlah">1 Akun Tersedia</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 HAXS STORE — Semua Transaksi Aman & Terpercaya
+    </footer>
+
+</body>
+</html>
