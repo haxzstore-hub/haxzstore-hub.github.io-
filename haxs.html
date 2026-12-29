@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaxzStore</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+        body{background:#1e293b;color:#fff;min-height:100vh;padding-bottom:80px;}
+
+        .header{background:linear-gradient(90deg,#1e40af,#3b82f6);padding:30px 20px;text-align:center;border-bottom-left-radius:20px;border-bottom-right-radius:20px;}
+        .header h1{font-size:28px;font-weight:bold;color:#ffd700;}
+        .header p{font-size:14px;opacity:0.9;margin-top:5px;}
+
+        .top-nav{display:flex;justify-content:center;gap:10px;padding:15px;}
+        .top-nav button{background:#334155;border:none;color:#fff;padding:10px 16px;border-radius:25px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;}
+
+        .container{padding:20px;max-width:500px;margin:0 auto;}
+        .container h2{font-size:15px;color:#cbd5e1;margin-bottom:20px;}
+
+        .grid-game{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+        .kartu-game{background:#334155;border-radius:12px;padding:30px 20px;text-align:center;cursor:pointer;transition:0.2s;}
+        .kartu-game:active{transform:scale(0.97);background:#475569;}
+        .kartu-game img{width:60px;height:60px;object-fit:contain;margin-bottom:10px;}
+        .kartu-game h3{font-size:14px;font-weight:500;}
+
+        .kembali-btn{background:#3b82f6;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:14px;}
+        .header-game{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+        .judul-game{font-size:18px;font-weight:bold;display:flex;align-items:center;gap:6px;}
+        .cari{background:#334155;border:none;color:#fff;padding:8px 12px;border-radius:20px;font-size:14px;width:140px;}
+
+        .kosong{text-align:center;padding:80px 20px;color:#64748b;}
+
+        .bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#334155;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #475569;}
+        .bottom-nav button{background:transparent;border:none;color:#94a3b8;padding:5px;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+        .bottom-nav button.aktif{color:#ffd700;}
+
+        .sembunyi{display:none !important;}
+
+        .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;}
+        .modal-box{background:#334155;padding:25px;border-radius:12px;width:100%;max-width:340px;}
+        .modal-box h2{margin-bottom:20px;font-size:16px;text-align:center;color:#ffd700;}
+        .modal-box input,.modal-box select{width:100%;padding:12px;margin-bottom:12px;border-radius:6px;border:none;background:#475569;color:#fff;font-size:14px;}
+        .modal-box button{padding:10px 20px;border-radius:6px;border:none;cursor:pointer;font-size:14px;}
+        .btn-kuning{background:#ffd700;color:#000;font-weight:bold;}
+        .btn-abu{background:#475569;color:#fff;margin-right:8px;}
+        .btn-hijau{background:#22c55e;color:#fff;font-weight:bold;width:100%;margin-top:10px;}
+
+        .sosmed-item{background:#334155;border-radius:12px;padding:15px;margin-bottom:12px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+        .sosmed-item img{width:40px;height:40px;object-fit:contain;}
+        .sosmed-item span{font-size:15px;}
+
+        .tambah-fab{position:fixed;bottom:80px;right:20px;width:56px;height:56px;border-radius:50%;background:#22c55e;color:#fff;font-size:28px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+
+        .grid-akun{display:grid;gap:15px;}
+        .kartu-akun{background:#334155;border-radius:12px;overflow:hidden;}
+        .kartu-akun img{width:100%;height:160px;object-fit:cover;}
+        .info{padding:12px;}
+        .info h3{font-size:15px;margin-bottom:8px;}
+        .kode-text{font-size:12px;color:#94a3b8;margin-bottom:8px;}
+        .harga-sekarang{font-size:16px;font-weight:bold;color:#22c55e;}
+        .harga-lama{font-size:13px;color:#94a3b8;text-decoration:line-through;margin-left:8px;}
+        .beli-btn{width:100%;background:#22c55e;color:#fff;border:none;padding:10px;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:10px;}
+        .hapus-btn{background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-size:12px;cursor:pointer;margin-top:8px;}
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<!-- HALAMAN UTAMA -->
+<div id="halaman-utama">
+    <div class="header">
+        <h1>HAXZSTORE</h1>
+        <p>Toko Akun Game Terpercaya & Teramanah</p>
+    </div>
+
+    <div class="top-nav">
+        <button><span>✅</span> Transaksi Aman</button>
+        <button><span>⚡</span> Garansi Akun</button>
+        <button onclick="bukaSosmed()"><span>💬</span> Bantuan Admin</button>
+    </div>
+
+    <div class="container">
+        <h2>Pilih Game Favoritmu</h2>
+        <div class="grid-game">
+            <div class="kartu-game" onclick="bukaGame('ff')">
+                <img src="https://i.postimg.cc/BnkPsW2g/35bb5af231507e04fa472687d360b560.jpg" alt="Free Fire">
+                <h3>Free Fire</h3>
+            </div>
+            <div class="kartu-game" onclick="bukaGame('ml')">
+                <img src="https://i.postimg.cc/XNLZqBwz/da8ee735a4e1a99c906cec8063ef81f7.jpg" alt="Mobile Legends">
+                <h3>Mobile Legends</h3>
+            </div>
+            <div class="kartu-game" onclick="bukaGame('roblox')">
+                <img src="https://i.postimg.cc/13kX2GQ1/cd2ab173c7310cd2530c013e6dc1b7f8.jpg" alt="Roblox">
+                <h3>Roblox</h3>
+            </div>
+            <div class="kartu-game" onclick="bukaGame('flashsale')">
+                <img src="https://i.postimg.cc/FKWSgqYp/5ec814b77d37390da71e46c937ff22f3.jpg" alt="Flash Sale">
+                <h3>Flash Sale</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN GAME -->
+<div id="halaman-game" class="sembunyi">
+    <div class="container">
+        <div class="header-game">
+            <button class="kembali-btn" onclick="kembaliUtama()">← Kembali</button>
+            <span class="judul-game" id="judul-game"></span>
+            <input type="text" class="cari" id="cari-akun" placeholder="🔍 Cari..." oninput="tampilkanAkun()">
+        </div>
+        <div id="daftar-akun"></div>
+    </div>
+</div>
+
+<!-- HALAMAN SOSMED -->
+<div id="halaman-sosmed" class="sembunyi">
+    <div class="container">
+        <div class="header-game">
+            <button class="kembali-btn" onclick="kembaliUtama()">← Kembali</button>
+            <span class="judul-game">👥 Sosmed</span>
+            <span></span>
+        </div>
+        
+        <div class="sosmed-item" onclick="window.open('https://tiktok.com/@username','_blank')">
+            <span>🎵</span>
+            <span>TikTok</span>
+        </div>
+        <div class="sosmed-item" onclick="window.open('https://instagram.com/username','_blank')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/200px-Instagram_logo_2016.svg.png" alt="IG">
+            <span>Instagram</span>
+        </div>
+        <div class="sosmed-item" onclick="window.open('https://wa.me/628XXXXXXXXXX','_blank')">
+            <span>💚</span>
+            <span>WhatsApp</span>
+        </div>
+    </div>
+</div>
+
+<!-- TOMBOL TAMBAH -->
+<button class="tambah-fab sembunyi" id="btn-tambah" onclick="bukaLoginAdmin()">+</button>
+
+<!-- MODAL LOGIN ADMIN -->
+<div id="modal-login" class="modal sembunyi">
+    <div class="modal-box">
+        <h2>🔑 Masukkan Kode Admin</h2>
+        <input type="password" id="input-kode-admin" placeholder="Masukkan kode...">
+        <div style="text-align:center;">
+            <button class="btn-abu" onclick="tutupModal('modal-login')">Batal</button>
+            <button class="btn-kuning" onclick="cekKodeAdmin()">Lanjut</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH AKUN -->
+<div id="modal-tambah" class="modal sembunyi">
+    <div class="modal-box">
+        <h2>📝 Tambah Akun Baru</h2>
+        <label style="font-size:13px;color:#cbd5e1;">Nama Akun</label>
+        <input type="text" id="form-nama" placeholder="Contoh: Akun FF Sultan">
+        
+        <label style="font-size:13px;color:#cbd5e1;">Pilih Game</label>
+        <select id="form-game">
+            <option value="ff">Free Fire</option>
+            <option value="ml">Mobile Legends</option>
+            <option value="roblox">Roblox</option>
+            <option value="flashsale">Flash Sale</option>
+        </select>
+        
+        <label style="font-size:13px;color:#cbd5e1;">Kode Akun / LOTM</label>
+        <input type="text" id="form-kode" placeholder="Contoh: FF-001">
+        
+        <label style="font-size:13px;color:#cbd5e1;">Link Foto</label>
+        <input type="text" id="form-foto" placeholder="https://...">
+        
+        <label style="font-size:13px;color:#cbd5e1;">Harga Normal</label>
+        <input type="number" id="form-harga-lama" placeholder="Contoh: 100000">
+        
+        <label style="font-size:13px;color:#cbd5e1;">Harga Jual</label>
+        <input type="number" id="form-harga" placeholder="Contoh: 70000">
+        
+        <label style="font-size:13px;color:#cbd5e1;">Deskripsi Akun</label>
+        <input type="text" id="form-deskripsi" placeholder="Skin, rank, dll...">
+        
+        <div style="display:flex;gap:10px;">
+            <button class="btn-abu" onclick="tutupModal('modal-tambah')" style="flex:1;">Batal</button>
+            <button class="btn-hijau" onclick="simpanAkun()" style="flex:1;">✅ Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL HAPUS -->
+<div id="modal-hapus" class="modal sembunyi">
+    <div class="modal-box">
+        <h2>⚠️ Hapus Akun</h2>
+        <p style="font-size:14px;text-align:center;margin-bottom:15px;">Masukkan kode hapus untuk konfirmasi</p>
+        <input type="password" id="input-kode-hapus" placeholder="Kode hapus...">
+        <div style="text-align:center;">
+            <button class="btn-abu" onclick="tutupModal('modal-hapus')">Batal</button>
+            <button class="btn-kuning" onclick="hapusAkun()">Hapus</button>
+        </div>
+    </div>
+</div>
+
+<!-- NAVIGASI BAWAH -->
+<div class="bottom-nav">
+    <button class="aktif" id="nav-beranda" onclick="halamanUtama()">🏠<br>Beranda</button>
+    <button id="nav-sosmed" onclick="halamanSosmed()">👥<br>Sosmed</button>
+    <button id="nav-admin" onclick="bukaLoginAdmin()">+<br>Admin</button>
+    <button onclick="window.open('https://wa.me/628XXXXXXXXXX','_blank')">❓<br>Bantuan</button>
+</div>
+
+<script>
+// === KONFIGURASI ===
+const SUPABASE_URL = "https://hzswncqtheganuytneae.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6c3duY3F0aGVnYW51eXRuZWFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTk0ODAsImV4cCI6MjExNDEzNTQ4MH0.kRbfXE_4jQfamxjSSRIQD2i21SGA_IhwtiFiSDM7AM0";
+const { createClient } = supabase;
+const _supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const KODE_ADMIN = "haxz123";
+const KODE_HAPUS = "123";
+
+let gameAktif = "";
+let adminMasuk = false;
+let akunUntukHapus = null;
+
+const namaGame = {
+    ff: "🔥 Free Fire",
+    ml: "⚔️ Mobile Legends",
+    roblox: "🎮 Roblox",
+    flashsale: "⚡ Flash Sale"
+};
+
+// === FUNGSI UTAMA ===
+function sembunyiSemua(){
+    document.getElementById('halaman-utama').classList.add('sembunyi');
+    document.getElementById('halaman-game').classList.add('sembunyi');
+    document.getElementById('halaman-sosmed').classList.add('sembunyi');
+    document.getElementById('btn-tambah').classList.add('sembunyi');
+    document.getElementById('nav-beranda').classList.remove('aktif');
+    document.getElementById('nav-sosmed').classList.remove('aktif');
+}
+
+function halamanUtama(){
+    sembunyiSemua();
+    document.getElementById('halaman-utama').classList.remove('sembunyi');
+    document.getElementById('nav-beranda').classList.add('aktif');
+}
+
+function halamanSosmed(){
+    sembunyiSemua();
+    document.getElementById('halaman-sosmed').classList.remove('sembunyi');
+    document.getElementById('nav-sosmed').classList.add('aktif');
+}
+
+function bukaGame(id){
+    sembunyiSemua();
+    document.getElementById('halaman-game').classList.remove('sembunyi');
+    gameAktif = id;
+    document.getElementById('judul-game').innerHTML = namaGame[id];
+    if(adminMasuk) document.getElementById('btn-tambah').classList.remove('sembunyi');
+    tampilkanAkun();
+}
+
+function kembaliUtama(){
+    sembunyiSemua();
+    halamanUtama();
+}
+
+function bukaSosmed(){
+    halamanSosmed();
+}
+
+// === MODAL ===
+function bukaLoginAdmin(){
+    document.getElementById('modal-login').classList.remove('sembunyi');
+    document.getElementById('input-kode-admin').value = "";
+}
+
+function tutupModal(id){
+    document.getElementById(id).classList.add('sembunyi');
+}
+
+function cekKodeAdmin(){
+    const kode = document.getElementById('input-kode-admin').value;
+    if(kode === KODE_ADMIN){
+        adminMasuk = true;
+        tutupModal('modal-login');
+        alert("✅ Berhasil masuk Admin!");
+        if(gameAktif){
+            document.getElementById('btn-tambah').classList.remove('sembunyi');
+        }
+        bukaFormTambah();
+    }else{
+        alert("❌ Kode salah!");
+    }
+}
+
+function bukaFormTambah(){
+    document.getElementById('modal-tambah').classList.remove('sembunyi');
+    document.getElementById('form-nama').value = "";
+    document.getElementById('form-kode').value = "";
+    document.getElementById('form-foto').value = "";
+    document.getElementById('form-harga-lama').value = "";
+    document.getElementById('form-harga').value = "";
+    document.getElementById('form-deskripsi').value = "";
+    document.getElementById('form-game').value = gameAktif;
+}
+
+async function simpanAkun(){
+    const nama = document.getElementById('form-nama').value.trim();
+    const game = document.getElementById('form-game').value;
+    const kode = document.getElementById('form-kode').value.trim();
+    const foto = document.getElementById('form-foto').value.trim();
+    const hargaLama = parseInt(document.getElementById('form-harga-lama').value) || null;
+    const harga = parseInt(document.getElementById('form-harga').value);
+    const deskripsi = document.getElementById('form-deskripsi').value.trim();
+
+    if(!nama || !kode || !foto || !harga){
+        alert("❌ Isi semua kolom wajib!");
+        return;
+    }
+
+    const { error } = await _supabase.from("akun_game").insert([{
+        judul: nama,
+        kode: kode,
+        foto: foto,
+        harga_lama: hargaLama,
+        harga: harga,
+        deskripsi: deskripsi,
+        game: game
+    }]);
+
+    if(error){
+        alert("❌ Gagal menyimpan akun: " +
